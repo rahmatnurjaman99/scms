@@ -1,25 +1,24 @@
 <script lang="ts">
-    import { onMount } from "svelte";
-    import { browser } from "$app/environment";
+    import { browser } from '$app/environment';
 
     const themes = [
-        "light",
-        "cupcake",
-        "bumblebee",
-        "emerald",
-        "forest",
-        "dracula",
-        "business",
-        "coffee",
-        "halloween",
+        'light',
+        'cupcake',
+        'bumblebee',
+        'emerald',
+        'forest',
+        'dracula',
+        'business',
+        'coffee',
+        'halloween',
     ];
-    let activeTheme = "light";
+    let activeTheme = $state('light');
 
     const applyTheme = (theme: string) => {
         activeTheme = theme;
         if (browser) {
-            document.documentElement.setAttribute("data-theme", theme);
-            localStorage.setItem("preferred-theme", theme);
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('preferred-theme', theme);
         }
     };
 
@@ -28,9 +27,9 @@
         applyTheme(themes[nextIndex]);
     };
 
-    onMount(() => {
+    $effect(() => {
         if (!browser) return;
-        const storedTheme = localStorage.getItem("preferred-theme");
+        const storedTheme = localStorage.getItem('preferred-theme');
         const initialTheme =
             storedTheme && themes.includes(storedTheme)
                 ? storedTheme
